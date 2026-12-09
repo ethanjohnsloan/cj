@@ -2,7 +2,7 @@ using Plots
 
 include(joinpath(@__DIR__, "functions.jl"))
 
-eta = 6.32
+eta = 6.23
 q = 10
 x = range(0.4, 1.0, length=500)
 

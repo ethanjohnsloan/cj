@@ -1,16 +1,18 @@
 using Plots
 
 include(joinpath(@__DIR__, "functions.jl"))
-
-eta = 6.23
+ 
 q = 10
 x = range(0.4, 1.0, length=500)
+gamma = 5/3
+b = q*(gamma^2 - 1)
+eta = sqrt(gamma + b + sqrt(b*(b + 2*gamma)))
 
 y_rayleigh = rayleigh.(x, eta)
-y_hugoniot = hugoniot.(x, q)
-y_soundspeed = soundspeed.(x)
+y_hugoniot = hugoniot.(x, q, gamma=gamma)
+y_soundspeed = soundspeed.(x, gamma=gamma)
 
-p = plot(x, y_rayleigh, label = "Rayleigh Line", lw=2, xlabel = "x", ylabel = "y", title = "Hugoniot, Rayleigh Line, and Sound Speed Curve", ylims = (0,30), legend = :topright)
+p = plot(x, y_rayleigh, label = "Rayleigh Line", lw=2, xlabel = "x", ylabel = "y", title = "Hugoniot, Rayleigh Line, and Sound Speed Curve, η = $(round(eta, digits=5))", ylims = (0,30), legend = :topright)
 
 plot!(p, x, y_hugoniot, label = "Hugoniot", lw=2)
 plot!(p, x, y_soundspeed, label="Sound Speed Curve", lw=2)

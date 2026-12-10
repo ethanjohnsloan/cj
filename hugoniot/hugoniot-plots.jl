@@ -10,7 +10,7 @@ eta = eta_cj(q, gamma=gamma)
 y_hug = hugoniot.(x, q, gamma=gamma)
 y_hug_corr = hugoniot_corr.(x, q, gamma=gamma)
 y_rayleigh = rayleigh.(x, eta)
-y_evil_rayleigh = evil_rayleigh.(x)
+y_evil_rayleigh = evil_rayleigh.(x, q, gamma=gamma, h=10^(-8))
 
 p = plot(x, y_hug, size = (900, 600), label = "Hugoniot", lw=2, xlabel = "x", ylabel = "y", title = "A Tale of Two Hugoniots", ylims = (0,30), legend = :topright)
 
@@ -19,9 +19,4 @@ plot!(p, x, y_rayleigh, label = "Rayleigh Line", lw=2)
 plot!(p, x, y_evil_rayleigh, label="Evil Rayleigh Line", lw=2)
 savefig(p, "hugoniot_plot.png")
 display(p)
-
-print("X_CJ: ", x_cj(q, gamma=gamma))
-print("Y_CJ: ", y_cj(q, gamma=gamma))
-print("ETA_CJ: ", eta)
-print("CORR. AT CJ: ", dhugoniot_corr(x_cj(q, gamma=gamma), q, gamma=gamma))
 

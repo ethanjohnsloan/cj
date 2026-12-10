@@ -79,21 +79,10 @@ function y_cj(q; gamma=5/3)
     return N/D
 end
 
-function d2hugoniot(x, q; gamma=5/3)
-    GR = (gamma + 1)/(gamma - 1)
-    N1 = 1 - GR*x - GR*(2*q + GR - x)
-    N2 = 2*(GR*x - 1)*GR
-    N = N1*N2
-    D = (GR*x - 1)^4
-    return N/D
-end
-
-function dhugoniot_corr(x, q; gamma=5/3)
-     dh = dhugoniot(x,q, gamma=gamma)
-     d2h = d2hugoniot(x,q, gamma=gamma)
-     return dh - 0.5*(d2h*(x-1))
-end
-
-function evil_rayleigh(x)
-    return -74.43855238344668*x + 62.65413281
+function evil_rayleigh(x, q; gamma=5/3, h = 10^(-8))
+    xcj = x_cj(q, gamma=gamma)
+    ycj = y_cj(q, gamma=gamma)
+    evil_eta = (hugoniot_corr(xcj + h, q, gamma=gamma) - hugoniot_corr(xcj - h, q, gamma=gamma))/(2*h)
+    b = ycj - evil_eta*xcj
+    return evil_eta*x + b
 end

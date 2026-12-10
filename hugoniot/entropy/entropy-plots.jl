@@ -16,7 +16,7 @@ t_evil = y_evil_rayleigh .* x
 S = entropy.(x, t, q, gamma=gamma)
 S_evil = entropy.(x, t_evil, q, gamma=gamma)
 
-p = plot(x, S, size = (900, 600), label = "entropy", lw=2, xlabel = "x", ylabel = "y", title = "A Tale of Two Entropies", ylims = (0,30), legend = :topright)
+p = plot(x, S, size = (900, 600), label = "entropy", lw=2, xlabel = "x", ylabel = "y", title = "A Tale of Two Entropies", ylims = (0,4), legend = :topright)
 
 plot!(p, x, S_evil, label = "evil entropy", lw=2)
 savefig(p, "entropyapprox_plot.png")

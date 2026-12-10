@@ -18,10 +18,9 @@ function soundspeed(x; gamma=5/3)
 end
 
 # Entropy of Ideal Gas
-function entropy(x,q; gamma=5/3)
+function entropy(x,t,q; gamma=5/3)
     K = 1/(gamma - 1)
-    t = x*hugoniot(x,q, gamma=gamma)
-    return K*log(t) + log(x)
+    return K*NaNMath.log(t) + NaNMath.log(x)
 end
 
 # Work/Integral of Rayleigh Line

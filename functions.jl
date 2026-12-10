@@ -47,8 +47,14 @@ function bernoulli_rhs(x, eta)
     return -(x-1) + ((eta^2)/2)*(x - 1)^2
 end
 
+#Right-Hand Side of Bernoulli (Scorah Mistake)
+function bernoulli_rhs_scorah(x,q; gamma=5/3)
+   eta_scorah = (hugoniot(x,q, gamma=gamma) - 1)/(1 - x)
+   return -(x-1) + ((eta_scorah^2)/2)*(x - 1)^2
+end
+
 # Derivative of the Hugoniot
-function dhugoniot(x, q; gamma=gamma)
+function dhugoniot(x, q; gamma=5/3)
     GR = (gamma + 1)/(gamma - 1)
     N = (1-GR*x) - GR*(2*q + GR - x)
     D = (GR*x - 1)^2
@@ -61,8 +67,33 @@ function hugoniot_corr(x, q; gamma=5/3)
     return hugoniot(x,q, gamma=gamma) - corr
 end
 
+function x_cj(q; gamma=5/3)
+    N = gamma*(1 + eta_cj(q, gamma=gamma)^2)
+    D = (eta_cj(q, gamma=gamma)^2)*(1 + gamma)
+    return N/D
+end
 
+function y_cj(q; gamma=5/3)
+    N = 1 + eta_cj(q, gamma=gamma)^2
+    D = 1 + gamma
+    return N/D
+end
 
+function d2hugoniot(x, q; gamma=5/3)
+    GR = (gamma + 1)/(gamma - 1)
+    N1 = 1 - GR*x - GR*(2*q + GR - x)
+    N2 = 2*(GR*x - 1)*GR
+    N = N1*N2
+    D = (GR*x - 1)^4
+    return N/D
+end
 
+function dhugoniot_corr(x, q; gamma=5/3)
+     dh = dhugoniot(x,q, gamma=gamma)
+     d2h = d2hugoniot(x,q, gamma=gamma)
+     return dh - 0.5*(d2h*(x-1))
+end
 
-
+function evil_rayleigh(x)
+    return -74.43855238344668*x + 62.65413281
+end

@@ -5,8 +5,7 @@ include(joinpath(@__DIR__, "functions.jl"))
 q = 10
 x = range(0.4, 1.0, length=500)
 gamma = 5/3
-b = q*(gamma^2 - 1)
-eta = sqrt(gamma + b + sqrt(b*(b + 2*gamma)))
+eta = eta_cj(q, gamma=gamma)
 
 y_rayleigh = rayleigh.(x, eta)
 y_hugoniot = hugoniot.(x, q, gamma=gamma)

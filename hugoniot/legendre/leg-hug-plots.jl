@@ -12,7 +12,7 @@ y_hug_leg = leg_hug_x.(x, q, gamma=gamma)
 
 p = plot(x, y_hug_corr, size = (900, 600), label = "Hugoniot Corrected", lw=2, xlabel = "x", ylabel = "y", ylims = (0,30), legend = :topright)
 
-plot!(p, x, y_hug_leg, label = "Hugoniot Legendre", lw=2)
+plot!(p, x, y_hug_leg, label = "Hugoniot Legendre", lw=4)
 savefig(p, "hugoniot_legendre_plot.png")
 display(p)
 

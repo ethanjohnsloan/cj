@@ -85,3 +85,14 @@ function evil_rayleigh(x, q; gamma=5/3, h = 10^(-8))
     b = ycj - evil_eta*xcj
     return evil_eta*x + b
 end
+
+function leg_hug_x(x, q; gamma=5/3)
+    return dhugoniot(x, q, gamma=gamma)
+end
+
+function leg_ent_rl_x(x, eta; gamma=5/3)
+    K = 1/(gamma - 1)
+    N = -x*(eta^2)+ rayleigh(x, eta)
+    D = x*rayleigh(x, eta)
+    return K*(N/D) + (1/x)
+end

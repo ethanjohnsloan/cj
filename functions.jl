@@ -87,7 +87,7 @@ function evil_rayleigh(x, q; gamma=5/3, h = 10^(-8))
 end
 
 function leg_hug_x(x, q; gamma=5/3)
-    return dhugoniot(x, q, gamma=gamma)
+    return dhugoniot(x, q, gamma=gamma)*x - hugoniot(x, q, gamma=gamma)
 end
 
 function leg_ent_rl_x(x, eta; gamma=5/3)
